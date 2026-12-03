@@ -1,0 +1,229 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   NeuraScan · Design Tokens (Editorial · Polycam-inspired)
+   Cream + isometric grid · black-first hierarchy · italic-highlight phrases
+   ─────────────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Surfaces ──────────────────────────────────────────────────────────── */
+  --bg:        #f4f1e9;   /* cream warm */
+  --bg-alt:    #efeadf;   /* sedikit lebih dalam */
+  --bg-soft:   #faf7f0;
+  --bg-panel:  #ffffff;
+  --bg-card:   #ffffff;
+  --bg-hover:  #ede8db;
+
+  /* ── Borders (hairline, ink-tinted) ────────────────────────────────────── */
+  --border:    rgba(10, 10, 10, 0.10);
+  --border-hi: rgba(10, 10, 10, 0.18);
+  --border-soft: rgba(10, 10, 10, 0.06);
+
+  /* ── Ink ───────────────────────────────────────────────────────────────── */
+  --ink:       #0a0a0a;
+  --ink-2:     #1c1c1c;
+  --t1:        #0a0a0a;
+  --t2:        #4a4742;
+  --t3:        #8a8580;
+
+  /* ── Brand & utility ───────────────────────────────────────────────────── */
+  --green:     #2f7a4d;   /* status only — sage */
+  --green-dk:  #1e5c38;
+  --green-lt:  rgba(47, 122, 77, 0.08);
+  --teal:      #2f8576;
+  --amber:     #c97b3d;
+  --red:       #b53b2b;
+  --blue:      #3a6f9f;
+
+  /* ── Highlight chips (sorot frasa) ─────────────────────────────────────── */
+  --hl-lavender: #b9b3ec;
+  --hl-salmon:   #f7a39c;
+  --hl-yellow:   #fbdb6c;
+  --hl-mint:     #b8e0c4;
+  --hl-peach:    #f8c69a;
+
+  /* ── Kategori kejang ───────────────────────────────────────────────────── */
+  --c-simple:   #5b9bc9;
+  --c-complex:  #c97b3d;
+  --c-afebrile: #8378c2;
+
+  /* ── Iso grid color ────────────────────────────────────────────────────── */
+  --iso-line:  rgba(190, 135, 75, 0.22);
+
+  /* ── Legacy aliases ────────────────────────────────────────────────────── */
+  --bg-base:       var(--bg);
+  --border-bright: var(--border-hi);
+  --accent-blue:   var(--blue);
+  --accent-cyan:   var(--teal);
+  --accent-green:  var(--green);
+  --accent-amber:  var(--amber);
+  --accent-red:    var(--red);
+  --text-primary:  var(--t1);
+  --text-secondary:var(--t2);
+  --text-muted:    var(--t3);
+  --cyan:          var(--teal);
+  --purple:        #8378c2;
+
+  /* ── Typography ────────────────────────────────────────────────────────── */
+  --font:      'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-italic:  'Instrument Serif', 'Plus Jakarta Sans', serif;
+  --mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--mono);
+
+  /* ── Shape ─────────────────────────────────────────────────────────────── */
+  --radius:    8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 100px;
+
+  /* ── Shadows ───────────────────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.06), 0 1px 2px rgba(10, 10, 10, 0.03);
+  --shadow:    0 4px 14px rgba(10, 10, 10, 0.06), 0 1px 3px rgba(10, 10, 10, 0.04);
+  --shadow-lg: 0 12px 28px rgba(10, 10, 10, 0.10), 0 2px 6px rgba(10, 10, 10, 0.04);
+
+  /* ── Easing ────────────────────────────────────────────────────────────── */
+  --ease:       all .2s cubic-bezier(.4,0,.2,1);
+  --transition: var(--ease);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--t1);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+::selection { background: var(--hl-yellow); color: var(--ink); }
+
+::-webkit-scrollbar         { width: 8px; height: 8px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   { background: rgba(10, 10, 10, 0.14); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(10, 10, 10, 0.24); }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  color: inherit;
+}
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+a { color: inherit; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* ── Isometric grid utility ───────────────────────────────────────────────── */
+.iso-grid-bg {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(60deg,  var(--iso-line) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(-60deg, var(--iso-line) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(0deg,   var(--iso-line) 0 1px, transparent 1px 27.71px);
+}
+
+/* ── Buttons (Polycam-style) ──────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--ink); color: #fff;
+  font-weight: 500; font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 8px;
+  transition: var(--ease);
+  letter-spacing: -0.005em;
+  border: 1px solid var(--ink);
+}
+.btn-primary:hover {
+  background: var(--ink-2);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(10, 10, 10, 0.18);
+}
+.btn-primary.lg { font-size: 1.02rem; padding: 14px 28px; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-weight: 500; font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 8px;
+  transition: var(--ease);
+  letter-spacing: -0.005em;
+}
+.btn-ghost:hover {
+  background: var(--bg-soft);
+  transform: translateY(-1px);
+}
+.btn-ghost.lg { font-size: 1.02rem; padding: 14px 28px; }
+
+/* ── Eyebrow utility ──────────────────────────────────────────────────────── */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ── Highlight chip phrase ────────────────────────────────────────────────── */
+.hl {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 600;
+  padding: 0 0.18em 0.06em;
+  border-radius: 6px;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.hl-lavender { background: var(--hl-lavender); }
+.hl-salmon   { background: var(--hl-salmon); }
+.hl-yellow   { background: var(--hl-yellow); }
+.hl-mint     { background: var(--hl-mint); }
+.hl-peach    { background: var(--hl-peach); }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes drawBar { from { width: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}

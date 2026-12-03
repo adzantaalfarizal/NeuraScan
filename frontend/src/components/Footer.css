@@ -1,0 +1,111 @@
+/* ── Footer NeuraScan — dark editorial ───────────────────────────────────── */
+.site-footer {
+  position: relative;
+  margin-top: 80px;
+  background: #1c1814;
+  color: #e8e2d5;
+  padding: 56px 32px 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Brand column */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f4f1e9;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.footer-tag {
+  color: #a89f8f;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  max-width: 440px;
+  margin: 0;
+}
+
+/* Meta column (nama + email) */
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-content: start;
+}
+.footer-row {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 0.94rem;
+}
+.footer-label {
+  color: #8a8171;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+.footer-value {
+  color: #f4f1e9;
+  font-weight: 500;
+  word-break: break-word;
+}
+.footer-value.link {
+  color: #d4c8a8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212,200,168,0.35);
+  padding-bottom: 1px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.footer-value.link:hover {
+  color: #ffe08a;
+  border-bottom-color: #ffe08a;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  max-width: 1280px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #8a8171;
+  font-size: 0.82rem;
+  text-align: center;
+}
+.footer-bottom .dot { color: #52493d; }
+
+/* Responsive */
+@media (max-width: 800px) {
+  .site-footer { padding: 40px 20px 20px; margin-top: 56px; }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 24px;
+  }
+  .footer-tag { font-size: 0.85rem; }
+}
+@media (max-width: 480px) {
+  .footer-row { grid-template-columns: 58px 1fr; gap: 10px; }
+  .footer-bottom { font-size: 0.75rem; gap: 6px; }
+  .footer-bottom .dot { display: none; }
+}

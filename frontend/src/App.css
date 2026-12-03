@@ -1,0 +1,10 @@
+.app  { display: flex; flex-direction: column; min-height: 100vh; }
+.main { flex: 1; padding-top: 72px; }
+
+/* Sesuaikan dengan tinggi header di tiap breakpoint */
+@media (max-width: 960px) {
+  .main { padding-top: 60px; }
+}
+@media (max-width: 600px) {
+  .main { padding-top: 58px; }
+}
